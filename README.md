@@ -19,3 +19,5 @@ X = (A AND B) OR (NOT C)
 ```
 
 Without brackets, `NOT` is applied first, then `AND` and `NAND`, then `XOR`, then `OR` and `NOR`.
+
+# The site is live at: https://zubad2.github.io/LogicLabs/
