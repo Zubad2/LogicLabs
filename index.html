@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicLabs</title>
+<link rel="icon" href="graphics/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><img src="graphics/logo.svg" alt=""><div><h1>LogicLabs</h1>Boolean logic for O Level Computer Science</div></header>
+<nav id="nav"></nav>
+<main>
+<section id="gates">
+<div class="row" id="pick"></div>
+<div class="box"><div id="three"></div><div class="row" id="sw"></div>Drag sideways to rotate. With a mouse, scroll to zoom.</div>
+<div class="box"><h2 id="gname"></h2><p id="gdesc"></p><div id="gsym"></div><div id="gtab"></div></div>
+</section>
+<section id="lab">
+<div class="box"><h2>Circuit interpreter</h2>
+Use A to D with AND, OR, NOT, NAND, NOR, XOR and brackets.(Make sure to use capitals.)
+<div class="row"><input type="text" id="expr" aria-label="Logic expression" value="X = (A AND B) OR (NOT C)"><button id="go">Create circuit</button></div>
+<div id="err"></div><div class="row" id="lsw"></div></div>
+<div class="box" id="ldia"></div>
+<div class="box"><h2>Trace table</h2><p id="simple"></p><div id="ltab"></div></div>
+</section>
+<section id="practice">
+<div class="box"><h2>Solve some questions here</h2>
+<div class="row"><button id="prev">Previous</button><select id="qsel"></select><button id="next">Next</button><button id="rand">Random</button><button id="gen">Make a hard one</button><span id="score"></span></div></div>
+<div class="box"><div id="q"></div><div class="row"><button id="check">Check answer</button><button id="show">Show answer</button></div><b id="res"></b></div>
+</section>
+<section id="notes">
+<div class="box"><h2>1. Signals and gates</h2><p>A computer circuit works with two states, written as 0 (off, false) and 1 (on, true). A logic gate reads one or two of these signals and produces one output. Joining gates, so that one output feeds another input, makes a logic circuit.</p></div>
+<div class="box"><h2>2. The six gates</h2><ul><li>NOT has one input and reverses it.</li><li>AND gives 1 only if both inputs are 1.</li><li>OR gives 1 if either input or both are 1.</li><li>NAND is the reverse of AND, so it gives 0 only if both inputs are 1.</li><li>NOR is the reverse of OR, so it gives 1 only if both inputs are 0.</li><li>XOR gives 1 only if the two inputs differ.</li></ul></div>
+<div class="box"><h2>3. Truth tables</h2><p>A truth table lists the output for every possible set of inputs. With n inputs there are 2 to the power n rows: 2 inputs need 4 rows and 3 inputs need 8. Write the rows in binary counting order (000, 001, 010 and so on) so that none is missed. Extra columns for each gate let you work in small steps.</p></div>
+<div class="box"><h2>4. Expressions and circuits</h2><p>Each operator in an expression becomes one gate. Start inside the innermost brackets and work outwards.</p><p>Take X = (A OR B) AND NOT C with A = 1, B = 0 and C = 0. First, A OR B is 1. Next, NOT C is 1. Finally, 1 AND 1 gives X = 1.</p></div>
+<div class="box"><h2>5. From a sentence to an expression</h2><p>Suppose a fan runs when a room is hot (A = 1) and the window is closed (B = 0). The first condition is A. The second is NOT B. Both must hold, so X = A AND NOT B.</p></div>
+<div class="box"><h2>6. From a truth table to an expression</h2><p>Find each row where X is 1. Join that row's inputs with AND, putting NOT before any input that is 0. Then join the row terms with OR. For a table that is 1 on rows 01 and 10, this gives X = (NOT A AND B) OR (A AND NOT B), which behaves like XOR.</p></div>
+<div class="box"><h2>7. Building one gate from others</h2><p>NAND can build every other gate and so can NOR. For example:</p><ul><li>NOT A is A NAND A.</li><li>A AND B is (A NAND B) NAND (A NAND B).</li><li>A OR B is (A NAND A) NAND (B NAND B).</li></ul></div>
+<div class="box"><h2>8. Adding with gates</h2><p>A half adder adds two bits. XOR produces the sum and AND produces the carry, so 1 + 1 gives sum 0 and carry 1. A full adder also accepts a carry from the column before. It can be made from two half adders and an OR gate.</p></div>
+<div class="box"><h2>Further reading</h2><ul><li><a href="https://en.wikipedia.org/wiki/Logic_gate" target="_blank" rel="noopener">Wikipedia: Logic gate</a></li><li><a href="https://en.wikipedia.org/wiki/Boolean_algebra" target="_blank" rel="noopener">Wikipedia: Boolean algebra</a></li><li><a href="https://en.wikipedia.org/wiki/Truth_table" target="_blank" rel="noopener">Wikipedia: Truth table</a></li><li><a href="https://en.wikipedia.org/wiki/XOR_gate" target="_blank" rel="noopener">Wikipedia: XOR gate</a></li><li><a href="https://en.wikipedia.org/wiki/Adder_(electronics)" target="_blank" rel="noopener">Wikipedia: Adder</a></li></ul></div>
+</section>
+<section id="history"><div class="box"><h2>A short history of logic gates</h2><p>A logic gate takes one or more binary inputs and gives one binary output. The idea began as algebra and later became electronics.</p></div><div id="hlist"></div></section>
+</main>
+<footer>Created by Zubad: <a href="https://github.com/Zubad2" target="_blank" rel="noopener">Zubad2 (Zubad)</a></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="js/logic.js"></script>
+<script defer src="js/analysis.js"></script>
+<script defer src="js/diagram.js"></script>
+<script defer src="js/gates.js"></script>
+<script defer src="js/lab.js"></script>
+<script defer src="data/questions.js"></script>
+<script defer src="js/generator.js"></script>
+<script defer src="js/practice.js"></script>
+<script defer src="data/history.js"></script>
+<script defer src="js/history.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
